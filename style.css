@@ -1,0 +1,447 @@
+/* =========================================================
+   style.css — Horloge du monde
+   Plan :
+   1. Thèmes (variables de couleur)
+   2. Base de la page
+   3. Cartes et mise en page
+   4. Horloge analogique
+   5. Horloge numérique
+   6. Réglages (boutons, select...)
+   7. Liste des villes
+   8. Responsive
+   ========================================================= */
+
+
+/* ---------- 1. THÈMES ----------
+   Chaque thème change seulement les variables.
+   Le reste du CSS utilise var(--...) donc tout s'adapte. */
+
+:root,
+[data-theme="mediterranee"] {
+  --fond:        #dcebf2;
+  --carte:       #f7fbfd;
+  --cadran:      #ffffff;
+  --texte:       #0b2f4a;
+  --texte-doux:  #5b7a8e;
+  --bord:        #c3d9e6;
+  --accent:      #e0453a;
+}
+
+[data-theme="nuit"] {
+  --fond:        #14213a;
+  --carte:       #1d2e4d;
+  --cadran:      #172845;
+  --texte:       #eaf0fa;
+  --texte-doux:  #93a5c4;
+  --bord:        #34486e;
+  --accent:      #f2b84b;
+}
+
+[data-theme="corail"] {
+  --fond:        #fce9e4;
+  --carte:       #fff8f5;
+  --cadran:      #ffffff;
+  --texte:       #5a1f2b;
+  --texte-doux:  #9a6a70;
+  --bord:        #f1cdc6;
+  --accent:      #1f7a8c;
+}
+
+
+/* ---------- 2. BASE ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Outfit", system-ui, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  transition: background 0.3s, color 0.3s;
+}
+
+h1, h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Contour visible quand on navigue au clavier */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 3. CARTES ET MISE EN PAGE ---------- */
+
+.entete {
+  text-align: center;
+  padding: 32px 16px 8px;
+}
+
+.entete h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+}
+
+.entete p {
+  margin: 6px 0 0;
+  color: var(--texte-doux);
+}
+
+.page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;      /* 2 colonnes sur grand écran */
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.colonne {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bord);
+  border-radius: 20px;
+  padding: 24px;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.carte h2 {
+  font-size: 1.15rem;
+  margin-bottom: 16px;
+}
+
+.carte-horloge {
+  text-align: center;
+}
+
+/* Dans la carte horloge, le titre est le nom de la ville */
+.carte-horloge .nom-ville {
+  font-size: 1.6rem;
+  margin-bottom: 0;
+}
+
+.date-ville {
+  margin: 4px 0 20px;
+  color: var(--texte-doux);
+  text-transform: capitalize;
+}
+
+.pied {
+  text-align: center;
+  padding: 16px;
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+}
+
+
+/* ---------- 4. HORLOGE ANALOGIQUE ---------- */
+
+.horloge {
+  position: relative;                    /* pour placer les éléments à l'intérieur */
+  width: min(80vw, 340px);
+  aspect-ratio: 1;                       /* toujours un carré -> cercle parfait */
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--cadran);
+  border: 8px solid var(--texte);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+/* Petit cercle au centre, au-dessus des aiguilles */
+.horloge::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--accent);
+  z-index: 5;
+}
+
+/* Graduations : chaque trait est une boîte pleine qu'on fait tourner.
+   --i est défini par JavaScript (0 à 59) */
+.graduation {
+  position: absolute;
+  inset: 0;
+  transform: rotate(calc(var(--i) * 6deg));
+}
+
+.graduation::before {
+  content: "";
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  width: 2px;
+  height: 3%;
+  margin-left: -1px;
+  background: var(--texte-doux);
+}
+
+/* Un trait plus gros toutes les 5 graduations (les heures) */
+.graduation.heure::before {
+  width: 4px;
+  height: 6%;
+  margin-left: -2px;
+  background: var(--texte);
+}
+
+/* Chiffres : même idée. --n est défini par JavaScript (1 à 12).
+   Le <span> tourne dans l'autre sens pour que le chiffre reste droit. */
+.chiffre {
+  position: absolute;
+  inset: 0;
+  transform: rotate(calc(var(--n) * 30deg));
+}
+
+.chiffre span {
+  position: absolute;
+  top: 11%;
+  left: 50%;
+  width: 2em;
+  margin-left: -1em;
+  text-align: center;
+  font-size: clamp(1rem, 4.5vw, 1.4rem);
+  font-weight: 500;
+  transform: rotate(calc(var(--n) * -30deg));
+}
+
+/* Les aiguilles partent du centre et tournent autour de leur base */
+.aiguille {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: 50% 100%;            /* le point de rotation = le bas de l'aiguille */
+  border-radius: 999px;
+}
+
+.heures {
+  width: 7px;
+  height: 25%;
+  margin-left: -3.5px;
+  background: var(--texte);
+}
+
+.minutes {
+  width: 5px;
+  height: 36%;
+  margin-left: -2.5px;
+  background: var(--texte);
+}
+
+.secondes {
+  width: 2px;
+  height: 40%;
+  margin-left: -1px;
+  background: var(--accent);
+  z-index: 4;
+}
+
+/* Petite queue de l'aiguille des secondes (de l'autre côté du centre) */
+.secondes::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 14%;
+  background: inherit;
+  border-radius: 999px;
+}
+
+
+/* ---------- 5. HORLOGE NUMÉRIQUE ---------- */
+
+.heure-num {
+  margin: 24px 0 8px;
+  font-size: clamp(2.2rem, 9vw, 3.4rem);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;    /* les chiffres gardent la même largeur */
+  letter-spacing: 0.02em;
+}
+
+.ampm {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-left: 6px;
+}
+
+.infos {
+  margin: 0;
+  color: var(--texte-doux);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 12px;
+  margin-right: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+
+/* ---------- 6. RÉGLAGES ---------- */
+
+.reglage {
+  margin-bottom: 18px;
+}
+
+.reglage:last-child {
+  margin-bottom: 0;
+}
+
+.reglage label,
+.etiquette {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+}
+
+.groupe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+select,
+.bouton {
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--texte);
+  background: var(--cadran);
+  border: 1px solid var(--bord);
+  border-radius: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+select {
+  width: 100%;
+}
+
+.bouton:hover {
+  border-color: var(--accent);
+}
+
+/* Bouton actif (aria-pressed="true") */
+.bouton[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+input[type="color"] {
+  width: 48px;
+  height: 40px;
+  padding: 2px;
+  border: 1px solid var(--bord);
+  border-radius: 10px;
+  background: var(--cadran);
+  cursor: pointer;
+}
+
+.interrupteur {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  margin: 0 !important;
+  color: var(--texte) !important;
+  font-size: 1rem !important;
+  cursor: pointer;
+}
+
+.interrupteur input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+
+
+/* ---------- 7. LISTE DES VILLES ---------- */
+
+.villes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ville-bouton {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--texte);
+  background: var(--cadran);
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.ville-bouton:hover {
+  border-color: var(--accent);
+}
+
+.ville-bouton .heure-ville {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* La ville affichée en grand */
+.ville-bouton.active {
+  border: 2px solid var(--accent);
+  padding: 9px 11px;
+}
+
+
+/* ---------- 8. RESPONSIVE ---------- */
+
+/* Sur tablette / mobile : une seule colonne */
+@media (max-width: 800px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sur petit mobile : une ville par ligne */
+@media (max-width: 420px) {
+  .villes {
+    grid-template-columns: 1fr;
+  }
+  .carte {
+    padding: 18px;
+  }
+}
+
+/* Respecte les personnes qui désactivent les animations */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

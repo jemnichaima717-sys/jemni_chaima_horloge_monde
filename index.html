@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horloge du monde</title>
+
+  <!-- Police Google (si pas d'internet, le navigateur utilise sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="entete">
+    <h1>Horloge du monde</h1>
+    <p>Choisis une ville et personnalise ton horloge.</p>
+  </header>
+
+  <main class="page">
+
+    <!-- ===== Carte 1 : l'horloge ===== -->
+    <section class="carte carte-horloge" aria-label="Horloge">
+      <h2 id="nom-ville" class="nom-ville">Tunis</h2>
+      <p id="date-ville" class="date-ville"></p>
+
+      <!-- Horloge analogique : les graduations et les chiffres sont créés par JavaScript -->
+      <div class="horloge" id="horloge" role="img" aria-label="Horloge analogique">
+        <div class="aiguille heures"    id="aiguille-heures"></div>
+        <div class="aiguille minutes"   id="aiguille-minutes"></div>
+        <div class="aiguille secondes"  id="aiguille-secondes"></div>
+      </div>
+
+      <!-- Horloge numérique -->
+      <p class="heure-num" aria-live="off">
+        <span id="heure-num"></span>
+        <span id="ampm" class="ampm"></span>
+      </p>
+
+      <p class="infos">
+        <span id="jour-nuit" class="badge"></span>
+        <span id="decalage"></span>
+      </p>
+    </section>
+
+    <!-- ===== Colonne de droite ===== -->
+    <div class="colonne">
+
+      <!-- Carte 2 : réglages -->
+      <section class="carte" aria-label="Réglages">
+        <h2>Réglages</h2>
+
+        <div class="reglage">
+          <label for="choix-ville">Ville</label>
+          <select id="choix-ville"></select>
+        </div>
+
+        <div class="reglage">
+          <span class="etiquette">Format</span>
+          <div class="groupe">
+            <button type="button" class="bouton" id="btn-24h" aria-pressed="true">24 h</button>
+            <button type="button" class="bouton" id="btn-12h" aria-pressed="false">12 h</button>
+          </div>
+        </div>
+
+        <div class="reglage">
+          <span class="etiquette">Aiguille des secondes</span>
+          <label class="interrupteur">
+            <input type="checkbox" id="mode-fluide" checked>
+            <span>Mouvement fluide</span>
+          </label>
+        </div>
+
+        <div class="reglage">
+          <span class="etiquette">Thème</span>
+          <div class="groupe">
+            <button type="button" class="bouton bouton-theme" data-theme="mediterranee" aria-pressed="true">Méditerranée</button>
+            <button type="button" class="bouton bouton-theme" data-theme="nuit" aria-pressed="false">Nuit</button>
+            <button type="button" class="bouton bouton-theme" data-theme="corail" aria-pressed="false">Corail</button>
+          </div>
+        </div>
+
+        <div class="reglage">
+          <label for="choix-couleur">Couleur de l'accent</label>
+          <div class="groupe">
+            <input type="color" id="choix-couleur" value="#e0453a">
+            <button type="button" class="bouton" id="btn-reset">Réinitialiser</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Carte 3 : toutes les villes -->
+      <section class="carte" aria-label="Autres villes">
+        <h2>Autres fuseaux</h2>
+        <ul class="villes" id="liste-villes"></ul>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="pied">Projet Front-End · HTML, CSS et JavaScript pur</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
