@@ -17,15 +17,22 @@ Application web qui affiche l'heure en **horloge analogique** et **numérique**,
  👉 [Voir le site](https://jemnichaima717-sys.github.io/jemni_chaima_horloge_monde/)
 
 ## Nouveautés explorées
-- (écris ici ce que tu as appris : `Intl.DateTimeFormat` pour les fuseaux, `setInterval`, `transform: rotate`, variables CSS pour les thèmes, `localStorage`...)
+- Utilisation de JavaScript pour actualiser l'heure en temps réel.
+- Découverte de la gestion des différents fuseaux horaires.
+- Utilisation du CSS pour créer une horloge analogique et personnaliser son apparence.
+- Découverte de `localStorage` pour sauvegarder les préférences de l'utilisateur.
 
 ## Difficultés rencontrées
-- (exemples : faire tourner les aiguilles autour de leur base, afficher l'heure d'un autre fuseau, garder les chiffres droits sur le cadran...)
+- Synchroniser l'horloge analogique avec l'horloge numérique.
+- Afficher correctement l'heure de plusieurs villes.
+- Faire tourner les aiguilles autour de leur centre.
+- Adapter l'interface aux différentes tailles d'écran.
 
 ## Solutions apportées
-- (exemples : `transform-origin`, `Intl.DateTimeFormat` avec `timeZone`, rotation inverse du chiffre, documentation MDN...)
-
-## Structure du projet
+- Utilisation de JavaScript pour mettre à jour les heures régulièrement.
+- Gestion des fuseaux horaires pour afficher l'heure de chaque ville.
+- Utilisation de `transform` et `transform-origin` pour positionner et faire tourner les aiguilles.
+- Utilisation des media queries CSS pour rendre l'application responsive.
 ```
 index.html   -> structure de la page
 style.css    -> design, thèmes, responsive
