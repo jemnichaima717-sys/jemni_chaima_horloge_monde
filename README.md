@@ -14,7 +14,7 @@ Application web qui affiche l'heure en **horloge analogique** et **numérique**,
 - Responsive (mobile, tablette, ordinateur)
 
 ## Lien GitHub Pages
-👉 [À REMPLACER PAR TON LIEN](https://TON-PSEUDO.github.io/nom_prenom_horloge/)
+ 👉 [Voir le site](https://jemnichaima717-sys.github.io/jemni_chaima_horloge_monde/)
 
 ## Nouveautés explorées
 - (écris ici ce que tu as appris : `Intl.DateTimeFormat` pour les fuseaux, `setInterval`, `transform: rotate`, variables CSS pour les thèmes, `localStorage`...)
