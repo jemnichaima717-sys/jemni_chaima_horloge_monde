@@ -9,6 +9,7 @@
    6. Réglages
    7. Liste des villes
    8. Responsive
+   9. Accessibilité
    ========================================================= */
 
 
@@ -436,6 +437,15 @@ input[type="color"] {
   border-color: var(--accent);
   transform: translateY(-2px);
   box-shadow: 0 5px 12px var(--ombre);
+}
+
+/* Contour clair quand on utilise le clavier */
+.ville-bouton:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-color: var(--accent);
+  position: relative;
+  z-index: 1;
 }
 
 .ville-bouton .heure-ville {
