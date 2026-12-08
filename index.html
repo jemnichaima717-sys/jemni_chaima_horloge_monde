@@ -1,11 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-<meta name="description" content="Découvrez l'heure actuelle dans plusieurs villes du monde grâce à une horloge analogique et numérique personnalisable."> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Découvrez l'heure actuelle dans plusieurs villes du monde grâce à une horloge analogique et numérique personnalisable.">
+
   <title>Horloge du monde</title>
 
-  <!-- Police Google (si pas d'internet, le navigateur utilise sans-serif) -->
+  <!-- Police Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -14,6 +18,7 @@
 </head>
 
 <body>
+
   <header class="entete">
     <h1>Horloge du monde</h1>
     <p>Choisis une ville et personnalise ton horloge.</p>
@@ -21,16 +26,17 @@
 
   <main class="page">
 
-    <!-- ===== Carte 1 : l'horloge ===== -->
+    <!-- Carte 1 : l'horloge -->
     <section class="carte carte-horloge" aria-label="Horloge">
+
       <h2 id="nom-ville" class="nom-ville">Tunis</h2>
       <p id="date-ville" class="date-ville"></p>
 
-      <!-- Horloge analogique : les graduations et les chiffres sont créés par JavaScript -->
+      <!-- Horloge analogique -->
       <div class="horloge" id="horloge" role="img" aria-label="Horloge analogique">
-        <div class="aiguille heures"    id="aiguille-heures"></div>
-        <div class="aiguille minutes"   id="aiguille-minutes"></div>
-        <div class="aiguille secondes"  id="aiguille-secondes"></div>
+        <div class="aiguille heures" id="aiguille-heures"></div>
+        <div class="aiguille minutes" id="aiguille-minutes"></div>
+        <div class="aiguille secondes" id="aiguille-secondes"></div>
       </div>
 
       <!-- Horloge numérique -->
@@ -43,13 +49,15 @@
         <span id="jour-nuit" class="badge"></span>
         <span id="decalage"></span>
       </p>
+
     </section>
 
-    <!-- ===== Colonne de droite ===== -->
+    <!-- Colonne de droite -->
     <div class="colonne">
 
       <!-- Carte 2 : réglages -->
       <section class="carte" aria-label="Réglages">
+
         <h2>Réglages</h2>
 
         <div class="reglage">
@@ -89,19 +97,25 @@
             <button type="button" class="bouton" id="btn-reset">Réinitialiser</button>
           </div>
         </div>
+
       </section>
 
       <!-- Carte 3 : toutes les villes -->
       <section class="carte" aria-label="Autres villes">
+
         <h2>Autres fuseaux</h2>
         <ul class="villes" id="liste-villes"></ul>
+
       </section>
 
     </div>
   </main>
 
-  <footer class="pied">Projet Front-End · HTML, CSS et JavaScript pur</footer>
+  <footer class="pied">
+    Projet Front-End · HTML, CSS et JavaScript pur
+  </footer>
 
   <script src="script.js"></script>
+
 </body>
 </html>
