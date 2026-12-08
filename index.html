@@ -27,9 +27,12 @@
   <main class="page">
 
     <!-- Carte 1 : l'horloge -->
-    <section class="carte carte-horloge" aria-label="Horloge">
+    <section class="carte carte-horloge" aria-labelledby="titre-horloge">
 
-      <h2 id="nom-ville" class="nom-ville">Tunis</h2>
+      <h2 id="titre-horloge" class="nom-ville">
+        <span id="nom-ville">Tunis</span>
+      </h2>
+
       <p id="date-ville" class="date-ville"></p>
 
       <!-- Horloge analogique -->
@@ -56,9 +59,9 @@
     <div class="colonne">
 
       <!-- Carte 2 : réglages -->
-      <section class="carte" aria-label="Réglages">
+      <section class="carte" aria-labelledby="titre-reglages">
 
-        <h2>Réglages</h2>
+        <h2 id="titre-reglages">Réglages</h2>
 
         <div class="reglage">
           <label for="choix-ville">Ville</label>
@@ -101,9 +104,9 @@
       </section>
 
       <!-- Carte 3 : toutes les villes -->
-      <section class="carte" aria-label="Autres villes">
+      <section class="carte" aria-labelledby="titre-villes">
 
-        <h2>Autres fuseaux</h2>
+        <h2 id="titre-villes">Autres fuseaux</h2>
         <ul class="villes" id="liste-villes"></ul>
 
       </section>
