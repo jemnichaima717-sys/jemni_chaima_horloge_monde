@@ -1,50 +1,51 @@
+
 /* =========================================================
    style.css — Horloge du monde
-   Plan :
-   1. Thèmes (variables de couleur)
+   1. Thèmes
    2. Base de la page
    3. Cartes et mise en page
    4. Horloge analogique
    5. Horloge numérique
-   6. Réglages (boutons, select...)
+   6. Réglages
    7. Liste des villes
    8. Responsive
    ========================================================= */
 
 
-/* ---------- 1. THÈMES ----------
-   Chaque thème change seulement les variables.
-   Le reste du CSS utilise var(--...) donc tout s'adapte. */
+/* ---------- 1. THÈMES ---------- */
 
 :root,
 [data-theme="mediterranee"] {
-  --fond:        #dcebf2;
-  --carte:       #f7fbfd;
-  --cadran:      #ffffff;
-  --texte:       #0b2f4a;
-  --texte-doux:  #5b7a8e;
-  --bord:        #c3d9e6;
-  --accent:      #e0453a;
+  --fond: #dcebf2;
+  --carte: #f7fbfd;
+  --cadran: #ffffff;
+  --texte: #0b2f4a;
+  --texte-doux: #5b7a8e;
+  --bord: #c3d9e6;
+  --accent: #e0453a;
+  --ombre: rgba(11, 47, 74, 0.10);
 }
 
 [data-theme="nuit"] {
-  --fond:        #14213a;
-  --carte:       #1d2e4d;
-  --cadran:      #172845;
-  --texte:       #eaf0fa;
-  --texte-doux:  #93a5c4;
-  --bord:        #34486e;
-  --accent:      #f2b84b;
+  --fond: #14213a;
+  --carte: #1d2e4d;
+  --cadran: #172845;
+  --texte: #eaf0fa;
+  --texte-doux: #93a5c4;
+  --bord: #34486e;
+  --accent: #f2b84b;
+  --ombre: rgba(0, 0, 0, 0.20);
 }
 
 [data-theme="corail"] {
-  --fond:        #fce9e4;
-  --carte:       #fff8f5;
-  --cadran:      #ffffff;
-  --texte:       #5a1f2b;
-  --texte-doux:  #9a6a70;
-  --bord:        #f1cdc6;
-  --accent:      #1f7a8c;
+  --fond: #fce9e4;
+  --carte: #fff8f5;
+  --cadran: #ffffff;
+  --texte: #5a1f2b;
+  --texte-doux: #9a6a70;
+  --bord: #f1cdc6;
+  --accent: #1f7a8c;
+  --ombre: rgba(90, 31, 43, 0.10);
 }
 
 
@@ -52,6 +53,10 @@
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -63,15 +68,22 @@ body {
   transition: background 0.3s, color 0.3s;
 }
 
-h1, h2 {
+h1,
+h2 {
   margin: 0;
   font-weight: 600;
 }
 
-/* Contour visible quand on navigue au clavier */
+button,
+select,
+input {
+  font: inherit;
+}
+
+/* Contour visible au clavier */
 :focus-visible {
   outline: 3px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 
@@ -79,23 +91,24 @@ h1, h2 {
 
 .entete {
   text-align: center;
-  padding: 32px 16px 8px;
+  padding: 36px 16px 12px;
 }
 
 .entete h1 {
   font-size: clamp(1.8rem, 5vw, 2.6rem);
+  letter-spacing: 0.02em;
 }
 
 .entete p {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   color: var(--texte-doux);
 }
 
 .page {
   display: grid;
-  grid-template-columns: 1fr 1fr;      /* 2 colonnes sur grand écran */
+  grid-template-columns: 1fr 1fr;
   gap: 24px;
-  max-width: 1000px;
+  max-width: 1050px;
   margin: 0 auto;
   padding: 24px 16px;
 }
@@ -111,7 +124,17 @@ h1, h2 {
   border: 1px solid var(--bord);
   border-radius: 20px;
   padding: 24px;
-  transition: background 0.3s, border-color 0.3s;
+  box-shadow: 0 5px 18px var(--ombre);
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s,
+    transform 0.3s;
+}
+
+.carte:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px var(--ombre);
 }
 
 .carte h2 {
@@ -123,7 +146,6 @@ h1, h2 {
   text-align: center;
 }
 
-/* Dans la carte horloge, le titre est le nom de la ville */
 .carte-horloge .nom-ville {
   font-size: 1.6rem;
   margin-bottom: 0;
@@ -137,7 +159,7 @@ h1, h2 {
 
 .pied {
   text-align: center;
-  padding: 16px;
+  padding: 20px 16px;
   color: var(--texte-doux);
   font-size: 0.9rem;
 }
@@ -146,18 +168,17 @@ h1, h2 {
 /* ---------- 4. HORLOGE ANALOGIQUE ---------- */
 
 .horloge {
-  position: relative;                    /* pour placer les éléments à l'intérieur */
+  position: relative;
   width: min(80vw, 340px);
-  aspect-ratio: 1;                       /* toujours un carré -> cercle parfait */
+  aspect-ratio: 1;
   margin: 0 auto;
   border-radius: 50%;
   background: var(--cadran);
   border: 8px solid var(--texte);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 10px 30px var(--ombre);
   transition: background 0.3s, border-color 0.3s;
 }
 
-/* Petit cercle au centre, au-dessus des aiguilles */
 .horloge::after {
   content: "";
   position: absolute;
@@ -171,8 +192,6 @@ h1, h2 {
   z-index: 5;
 }
 
-/* Graduations : chaque trait est une boîte pleine qu'on fait tourner.
-   --i est défini par JavaScript (0 à 59) */
 .graduation {
   position: absolute;
   inset: 0;
@@ -190,7 +209,6 @@ h1, h2 {
   background: var(--texte-doux);
 }
 
-/* Un trait plus gros toutes les 5 graduations (les heures) */
 .graduation.heure::before {
   width: 4px;
   height: 6%;
@@ -198,8 +216,6 @@ h1, h2 {
   background: var(--texte);
 }
 
-/* Chiffres : même idée. --n est défini par JavaScript (1 à 12).
-   Le <span> tourne dans l'autre sens pour que le chiffre reste droit. */
 .chiffre {
   position: absolute;
   inset: 0;
@@ -218,12 +234,11 @@ h1, h2 {
   transform: rotate(calc(var(--n) * -30deg));
 }
 
-/* Les aiguilles partent du centre et tournent autour de leur base */
 .aiguille {
   position: absolute;
   left: 50%;
   bottom: 50%;
-  transform-origin: 50% 100%;            /* le point de rotation = le bas de l'aiguille */
+  transform-origin: 50% 100%;
   border-radius: 999px;
 }
 
@@ -249,7 +264,6 @@ h1, h2 {
   z-index: 4;
 }
 
-/* Petite queue de l'aiguille des secondes (de l'autre côté du centre) */
 .secondes::after {
   content: "";
   position: absolute;
@@ -268,7 +282,7 @@ h1, h2 {
   margin: 24px 0 8px;
   font-size: clamp(2.2rem, 9vw, 3.4rem);
   font-weight: 300;
-  font-variant-numeric: tabular-nums;    /* les chiffres gardent la même largeur */
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
 }
 
@@ -286,7 +300,7 @@ h1, h2 {
 
 .badge {
   display: inline-block;
-  padding: 2px 12px;
+  padding: 4px 12px;
   margin-right: 8px;
   border-radius: 999px;
   background: var(--accent);
@@ -329,9 +343,14 @@ select,
   background: var(--cadran);
   border: 1px solid var(--bord);
   border-radius: 10px;
-  padding: 8px 14px;
+  padding: 9px 14px;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 select {
@@ -340,9 +359,14 @@ select {
 
 .bouton:hover {
   border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px var(--ombre);
 }
 
-/* Bouton actif (aria-pressed="true") */
+.bouton:active {
+  transform: scale(0.97);
+}
+
 .bouton[aria-pressed="true"] {
   background: var(--accent);
   border-color: var(--accent);
@@ -401,11 +425,17 @@ input[type="color"] {
   border: 1px solid var(--bord);
   border-radius: 12px;
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .ville-bouton:hover {
   border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px var(--ombre);
 }
 
 .ville-bouton .heure-ville {
@@ -413,35 +443,68 @@ input[type="color"] {
   font-weight: 500;
 }
 
-/* La ville affichée en grand */
 .ville-bouton.active {
   border: 2px solid var(--accent);
   padding: 9px 11px;
+  background: var(--carte);
 }
 
 
 /* ---------- 8. RESPONSIVE ---------- */
 
-/* Sur tablette / mobile : une seule colonne */
 @media (max-width: 800px) {
   .page {
     grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+
+  .entete {
+    padding-top: 28px;
   }
 }
 
-/* Sur petit mobile : une ville par ligne */
 @media (max-width: 420px) {
+  .page {
+    padding: 16px 12px;
+    gap: 16px;
+  }
+
+  .colonne {
+    gap: 16px;
+  }
+
   .villes {
     grid-template-columns: 1fr;
   }
+
   .carte {
     padding: 18px;
+    border-radius: 16px;
+  }
+
+  .horloge {
+    width: min(75vw, 300px);
+  }
+
+  .groupe {
+    gap: 6px;
+  }
+
+  .bouton {
+    padding: 8px 10px;
+    font-size: 0.9rem;
   }
 }
 
-/* Respecte les personnes qui désactivent les animations */
+
+/* ---------- 9. ACCESSIBILITÉ ---------- */
+
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
     transition: none !important;
   }
 }
